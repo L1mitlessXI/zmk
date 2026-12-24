@@ -154,3 +154,4 @@ bool per_key_rgb(effect_params_t *params) {
         return per_key_rgb_solid(params);
     }
 }
+
