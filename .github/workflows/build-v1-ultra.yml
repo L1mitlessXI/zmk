@@ -1,0 +1,26 @@
+name: Build V1 Ultra
+on:
+  workflow_dispatch:
+  push:
+    branches: [rtl8762g]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: West Init & Update
+        run: |
+          west init -l app/
+          west update
+          west zephyr-export
+      - name: Build Firmware
+        run: |
+          west build -s app -b keychron_v1_ultra_iso -- -DZMK_CONFIG="${{ github.workspace }}/app/config"
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1-ultra-firmware
+          path: build/zephyr/zmk.bin
